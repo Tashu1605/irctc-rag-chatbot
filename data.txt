@@ -1,0 +1,19 @@
+Ticket Cancellation on IRCTC:
+
+You can cancel your train ticket online using the IRCTC website or app.
+
+Steps to cancel ticket:
+1. Login to your IRCTC account
+2. Go to "My Bookings"
+3. Select the ticket you want to cancel
+4. Click on "Cancel Ticket"
+5. Confirm cancellation
+
+Refund Rules:
+- Refund depends on how early you cancel the ticket
+- Higher deduction if cancelled close to departure
+- Tatkal tickets have limited or no refund
+
+Important Points:
+- E-tickets can be cancelled online
+- Counter tickets require PRS counter cancellation

@@ -1,0 +1,90 @@
+RAC (Reservation Against Cancellation):
+RAC allows passengers to travel with a shared seat.
+Passengers with RAC tickets can board the train.
+If seats become available, RAC tickets get confirmed.
+
+===
+
+Tatkal Ticket Booking:
+Tatkal tickets can be booked one day before the journey.
+AC class booking starts at 10 AM.
+Non-AC class booking starts at 11 AM.
+Tatkal tickets are limited and booked on a first-come basis.
+
+===
+
+Premium Tatkal:
+Premium Tatkal has dynamic pricing.
+Prices increase based on demand.
+No refund is provided for confirmed Premium Tatkal tickets.
+
+===
+
+Ticket Cancellation:
+Tickets can be cancelled online via IRCTC website or app.
+Go to My Bookings and select the ticket to cancel.
+Cancellation charges may apply.
+
+===
+
+Refund Rules:
+Refund depends on cancellation timing.
+Higher refund if cancelled early.
+Less refund if cancelled near departure.
+
+===
+
+Waiting List (WL):
+WL means waiting list.
+Passengers cannot travel with WL tickets unless confirmed.
+
+===
+
+PNR Status:
+PNR is a 10-digit number used to check ticket status.
+Users can check PNR status online.
+
+===
+
+Chart Preparation:
+Chart is prepared around 4 hours before departure.
+After chart preparation, ticket status does not change.
+
+===
+
+General Booking:
+Tickets can be booked up to 120 days in advance.
+Booking can be done via IRCTC website or app.
+
+===
+
+Seat Availability:
+Seat availability depends on demand, class, and quota.
+
+===
+
+Classes in Train:
+Common classes include Sleeper (SL), 3AC, 2AC, and 1AC.
+
+===
+
+Children Ticket Rules:
+Children below 5 years do not need a ticket.
+Children above 5 years require a full ticket.
+
+===
+
+Food in Train:
+Passengers can order food via IRCTC e-catering.
+Food is delivered to seats at selected stations.
+
+===
+
+Login Issues:
+Users can reset password using "Forgot Password".
+OTP verification is required.
+
+===
+
+Payment Issues:
+If payment fails but money is deducted, refund is processed automatically.
