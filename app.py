@@ -1,78 +1,71 @@
 import streamlit as st
 import os
+
 from openai import OpenAI
 from langchain_community.vectorstores import FAISS
+from langchain_community.document_loaders import TextLoader
+from langchain_text_splitters import CharacterTextSplitter
 from langchain_community.embeddings import HuggingFaceEmbeddings
 
-# -----------------------
-# UI
-# -----------------------
-st.set_page_config(page_title="IRCTC Chatbot", page_icon="🤖")
-st.title("🚆 IRCTC Chatbot (FREE API)")
+# ---------------- UI ----------------
+st.set_page_config(page_title="IRCTC RAG Chatbot", page_icon="🚆")
+st.title("🚆 IRCTC RAG Chatbot")
 
-# -----------------------
-# Groq API
-# -----------------------
+# ---------------- API ----------------
 client = OpenAI(
     api_key=os.getenv("GROQ_API_KEY"),
     base_url="https://api.groq.com/openai/v1"
 )
 
-# -----------------------
-# Load FAISS
-# -----------------------
+# ---------------- Embeddings ----------------
 embeddings = HuggingFaceEmbeddings(
     model_name="sentence-transformers/all-MiniLM-L6-v2"
 )
 
-db = FAISS.load_local(
-    "faiss_index",
-    embeddings,
-    allow_dangerous_deserialization=True
+# ---------------- LOAD + SPLIT DATA ----------------
+loader = TextLoader("data.txt")
+documents = loader.load()
+
+text_splitter = CharacterTextSplitter(
+    chunk_size=500,
+    chunk_overlap=50
 )
 
-# -----------------------
-# Input
-# -----------------------
+docs = text_splitter.split_documents(documents)
+
+# ---------------- CREATE FAISS ----------------
+db = FAISS.from_documents(docs, embeddings)
+
+# ---------------- USER INPUT ----------------
 query = st.text_input("Ask anything about IRCTC:")
 
-# -----------------------
-# Logic
-# -----------------------
 if query:
+    # Retrieve relevant docs
+    results = db.similarity_search(query, k=3)
+    context = "\n".join([doc.page_content for doc in results])
 
-    docs = db.similarity_search(query, k=3)
-
-    context = "\n\n".join([d.page_content for d in docs])
-
+    # Prompt
     prompt = f"""
-You are an expert IRCTC assistant.
+    You are an IRCTC assistant.
 
-Give a COMPLETE and STEP-BY-STEP answer.
+    Use the below context to answer the question clearly.
 
-Use the context below.
+    Context:
+    {context}
 
-Context:
-{context}
+    Question:
+    {query}
+    """
 
-Question:
-{query}
+    with st.spinner("Thinking..."):
+        response = client.chat.completions.create(
+            model="llama3-8b-8192",
+            messages=[
+                {"role": "user", "content": prompt}
+            ]
+        )
 
-Answer:
-"""
-
-    response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
-        messages=[{"role": "user", "content": prompt}],
-        temperature=0
-    )
-
-    answer = response.choices[0].message.content.strip()
+        answer = response.choices[0].message.content
 
     st.markdown("### ✅ Answer:")
     st.write(answer)
-
-    # Debug
-    with st.expander("📚 Retrieved Chunks"):
-        for doc in docs:
-            st.write(doc.page_content)
