@@ -2,8 +2,7 @@
 
 An intelligent chatbot that answers IRCTC-related queries using **Retrieval-Augmented Generation (RAG)**.
 
-🔗 Live Demo: (add after deployment)
-
+🔗 Live Demo: https://irctc-rag-chatbot-paocacaaazn9bo5w3zqqtr.streamlit.app/
 ---
 
 ## ✨ Features
